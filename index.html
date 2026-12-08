@@ -702,9 +702,9 @@
                         <span class="emoji">&#128555;</span>
                         <span class="mood-label">Challenging</span>
                     </div>
-                    <div class="mood-option" data-mood="Stretched" onclick="selectMood(this)">
+                    <div class="mood-option" data-mood="Overwhelmed" onclick="selectMood(this)">
                         <span class="emoji">&#129327;</span>
-                        <span class="mood-label">Stretched</span>
+                        <span class="mood-label">Overwhelmed</span>
                     </div>
                 </div>
             </div>
@@ -894,13 +894,13 @@
 
     const DEMO_RESPONSES = [
         { team: "BUF", mood: "Challenging", behaviours: ["Delegate with clarity", "Communicate Clearly"], activities: ["Quarter Close", "Ad-hoc commercial demands", "Planning Cycle", "Leadership presentations", "Others", "General Activities"], feedback: "A clearer priority list would help during close.", date: "2026-12-02", month: "2026-12" },
-        { team: "FP&A", mood: "Stretched", behaviours: ["Prioritize / Practice 80:20", "Avoid pointless perfectionism"], activities: ["Quarter Close", "Planning Cycle", "Ad-hoc commercial demands", "Leadership presentations", "General Activities", "Others"], feedback: "Earlier decisions would reduce the late-cycle rush.", date: "2026-12-03", month: "2026-12" },
+        { team: "FP&A", mood: "Overwhelmed", behaviours: ["Prioritize / Practice 80:20", "Avoid pointless perfectionism"], activities: ["Quarter Close", "Planning Cycle", "Ad-hoc commercial demands", "Leadership presentations", "General Activities", "Others"], feedback: "Earlier decisions would reduce the late-cycle rush.", date: "2026-12-03", month: "2026-12" },
         { team: "Accounts Payable & Compliance", mood: "Challenging", behaviours: ["Communicate Clearly", "Delegate with clarity"], activities: ["Ad-hoc commercial demands", "Quarter Close", "General Activities", "Planning Cycle", "Leadership presentations", "Others"], feedback: "A single intake point would make urgent requests easier to triage.", date: "2026-12-04", month: "2026-12" },
         { team: "BUF", mood: "Managing", behaviours: ["Avoid pointless perfectionism", "Prioritize / Practice 80:20"], activities: ["Quarter Close", "Leadership presentations", "Ad-hoc commercial demands", "Planning Cycle", "Others", "General Activities"], feedback: "Reusable presentation materials could save time.", date: "2026-12-05", month: "2026-12" },
         { team: "FP&A", mood: "Challenging", behaviours: ["Prioritize / Practice 80:20", "Delegate with clarity"], activities: ["Planning Cycle", "Quarter Close", "Ad-hoc commercial demands", "Others", "Leadership presentations", "General Activities"], feedback: "More protected review time would help.", date: "2026-12-06", month: "2026-12" },
         { team: "Accounts Payable & Compliance", mood: "Balanced", behaviours: ["Communicate Clearly", "Technology Uplevelling"], activities: ["Others", "Ad-hoc commercial demands", "Leadership presentations", "Quarter Close", "General Activities", "Planning Cycle"], feedback: "The new handoff checklist has helped.", date: "2026-12-07", month: "2026-12" },
         { team: "BUF", mood: "Challenging", behaviours: ["Communicate Clearly", "Delegate with clarity"], activities: ["Ad-hoc commercial demands", "Quarter Close", "Planning Cycle", "General Activities", "Leadership presentations", "Others"], feedback: "A rotating urgent-request owner may help.", date: "2026-12-08", month: "2026-12" },
-        { team: "FP&A", mood: "Stretched", behaviours: ["Prioritize / Practice 80:20", "Avoid pointless perfectionism"], activities: ["Quarter Close", "Planning Cycle", "Leadership presentations", "Ad-hoc commercial demands", "Others", "General Activities"], feedback: "Protecting focus blocks would be valuable.", date: "2026-12-09", month: "2026-12" },
+        { team: "FP&A", mood: "Overwhelmed", behaviours: ["Prioritize / Practice 80:20", "Avoid pointless perfectionism"], activities: ["Quarter Close", "Planning Cycle", "Leadership presentations", "Ad-hoc commercial demands", "Others", "General Activities"], feedback: "Protecting focus blocks would be valuable.", date: "2026-12-09", month: "2026-12" },
     ];
 
     // ── STATE ──
@@ -1102,7 +1102,7 @@
             "Good": "Balanced",
             "Okay": "Managing",
             "Stressed": "Challenging",
-            "Overwhelmed": "Stretched",
+            "Stretched": "Overwhelmed",
         };
         return map[mood] || mood;
     }
@@ -1189,7 +1189,7 @@
         const moodCounts = {};
         data.forEach(r => { moodCounts[r.mood] = (moodCounts[r.mood] || 0) + 1; });
 
-        const stressedCount = (moodCounts["Challenging"] || 0) + (moodCounts["Stretched"] || 0);
+        const stressedCount = (moodCounts["Challenging"] || 0) + (moodCounts["Overwhelmed"] || 0);
         const stressColor = stressedCount === 0 ? "green" : stressedCount <= 3 ? "yellow" : "red";
 
         const overallScore = total > 0
@@ -1221,7 +1221,7 @@
                 <div class="stat-value">${total}</div>
             </div>
             <div class="stat-card">
-                <div class="stat-label">Challenging / Stretched</div>
+                <div class="stat-label">Challenging / Overwhelmed</div>
                 <div class="stat-value ${stressColor}">${stressedCount}</div>
             </div>
             <div class="stat-card">
@@ -1279,7 +1279,7 @@
 
     // ── BEHAVIOUR CHART ──
     function moodToScore(mood) {
-        return { Thriving: 1, Balanced: 2, Managing: 3, Challenging: 4, Stretched: 5 }[mood] || 0;
+        return { Thriving: 1, Balanced: 2, Managing: 3, Challenging: 4, Overwhelmed: 5 }[mood] || 0;
     }
 
     // ── ACTIONABLE INSIGHTS ──
@@ -1486,7 +1486,7 @@
     }
 
     function moodEmoji(mood) {
-        return { Thriving: "😁", Balanced: "🙂", Managing: "😐", Challenging: "😟", Stretched: "😩" }[mood] || "";
+        return { Thriving: "😁", Balanced: "🙂", Managing: "😐", Challenging: "😟", Overwhelmed: "😩" }[mood] || "";
     }
 
     function escapeHtml(str) {
