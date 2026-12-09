@@ -172,6 +172,34 @@
             font-size: 14px;
         }
 
+        #team-filter { min-width: 220px; max-width: 100%; }
+        .team-stress-card { margin-bottom: 28px; }
+        .team-stress-intro { color: #888; font-size: 13px; margin: 6px 0 20px; }
+        .team-stress-list { display: grid; gap: 20px; }
+        .team-stress-row { display: grid; grid-template-columns: minmax(180px, 240px) minmax(0, 1fr); gap: 20px; align-items: center; }
+        .team-stress-name { font-weight: 700; color: #2D2926; margin-bottom: 4px; }
+        .team-stress-meta { color: #888; font-size: 12px; }
+        .team-stress-main { min-width: 0; }
+        .team-stress-scoreline { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 7px; }
+        .team-stress-score { font-size: 18px; font-weight: 700; color: #2D2926; white-space: nowrap; }
+        .team-stress-score.green { color: #27ae60; }
+        .team-stress-score.yellow { color: #f39c12; }
+        .team-stress-score.red { color: #D51900; }
+        .team-stress-bar { height: 10px; overflow: hidden; border-radius: 999px; background: #f0f0f5; }
+        .team-stress-bar-fill { height: 100%; border-radius: inherit; background: #D51900; }
+        .team-stress-bar-fill.green { background: #27ae60; }
+        .team-stress-bar-fill.yellow { background: #f39c12; }
+        .team-mood-stack { display: flex; height: 9px; overflow: hidden; border-radius: 999px; background: #f0f0f5; margin-top: 13px; }
+        .team-mood-segment { height: 100%; }
+        .team-mood-legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 8px; color: #888; font-size: 11px; }
+        .team-mood-legend span { display: inline-flex; align-items: center; gap: 5px; }
+        .team-mood-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+        .team-small-sample { display: inline-block; margin-left: 7px; padding: 2px 7px; border-radius: 999px; background: #fff3da; color: #8a5b00; font-size: 10px; font-weight: 700; vertical-align: 1px; }
+        .team-stress-rank { color: #aaa; font-size: 11px; font-weight: 700; letter-spacing: .04em; margin-right: 6px; }
+        @media (max-width: 640px) {
+            #team-filter { min-width: 0; width: 100%; }
+            .team-stress-row { grid-template-columns: 1fr; gap: 10px; }
+        }
         .stats-row {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -849,6 +877,9 @@
             <select id="month-filter" onchange="renderDashboard()">
                 <option value="all">All months</option>
             </select>
+            <select id="team-filter" onchange="renderDashboard()" aria-label="Filter dashboard by team">
+                <option value="all">All teams</option>
+            </select>
             <button class="export-btn" onclick="exportCSV()">Export CSV</button>
         </div>
     </div>
@@ -856,6 +887,12 @@
     <section class="stress-hero" id="stress-maker-hero" aria-live="polite"></section>
 
     <div class="stats-row" id="stats-row"></div>
+
+    <div class="responses-card team-stress-card">
+        <h2>Stress by Team</h2>
+        <p class="team-stress-intro">Average check-in stress score and response mix. Scores range from 1 (Thriving) to 5 (Overwhelmed).</p>
+        <div id="team-stress" aria-live="polite"></div>
+    </div>
 
     <div class="responses-card">
         <h2>Radical Simplicity — Behaviour Ranking</h2>
@@ -1210,16 +1247,38 @@
         });
     }
 
+    function populateTeamFilter() {
+        const teams = [...new Set(getResponses().map(r => (r.team || "").trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+        const sel = document.getElementById("team-filter");
+        const selected = sel.value;
+        sel.innerHTML = '<option value="all">All teams</option>';
+        teams.forEach(team => {
+            const opt = document.createElement("option");
+            opt.value = team;
+            opt.textContent = team;
+            sel.appendChild(opt);
+        });
+        if ([...sel.options].some(option => option.value === selected)) sel.value = selected;
+    }
+
     // ── DASHBOARD ──
     async function renderDashboard() {
         const prevFilter = DEMO_PREVIEW ? "2026-12" : document.getElementById("month-filter").value;
+        const prevTeam = document.getElementById("team-filter").value;
         await fetchResponses();
         populateMonthFilter();
+        populateTeamFilter();
         const sel = document.getElementById("month-filter");
         if ([...sel.options].some(o => o.value === prevFilter)) sel.value = prevFilter;
+        const teamSel = document.getElementById("team-filter");
+        if ([...teamSel.options].some(o => o.value === prevTeam)) teamSel.value = prevTeam;
         const filter = sel.value;
-        let data = getResponses();
+        const selectedTeam = teamSel.value;
+        const allData = getResponses();
+        const teamData = selectedTeam === "all" ? allData : allData.filter(r => r.team === selectedTeam);
+        let data = allData;
         if (filter !== "all") data = data.filter(r => r.month === filter);
+        if (selectedTeam !== "all") data = data.filter(r => r.team === selectedTeam);
 
         // Stats
         const total = data.length;
@@ -1267,11 +1326,14 @@
             </div>
         `;
 
+        // Team stress follows the selected month and team.
+        renderTeamStress(data);
+
         // Behaviour chart
         renderBehaviourChart(data);
 
         // Thermometer (always uses all data for yearly view)
-        renderThermometer(data);
+        renderThermometer(teamData);
         renderActionableInsights(data);
 
         // Table
@@ -1311,6 +1373,77 @@
                     `).join("")}
                 </tbody>
             </table>
+        `;
+    }
+
+    // ── STRESS BY TEAM ──
+    function renderTeamStress(data) {
+        const target = document.getElementById("team-stress");
+        const moods = ["Thriving", "Balanced", "Managing", "Challenging", "Overwhelmed"];
+        const moodColors = {
+            Thriving: "#2ecc71",
+            Balanced: "#8fd3a8",
+            Managing: "#f1c40f",
+            Challenging: "#f39c12",
+            Overwhelmed: "#D51900"
+        };
+        const teams = new Map();
+        data.forEach(response => {
+            const score = moodToScore(response.mood);
+            if (!score) return;
+            const name = (response.team || "").trim() || "Not recorded";
+            if (!teams.has(name)) teams.set(name, { name, total: 0, score: 0, moods: Object.fromEntries(moods.map(mood => [mood, 0])) });
+            const team = teams.get(name);
+            team.total += 1;
+            team.score += score;
+            team.moods[response.mood] = (team.moods[response.mood] || 0) + 1;
+        });
+
+        const ranked = [...teams.values()].map(team => ({ ...team, average: team.score / team.total }))
+            .sort((a, b) => b.average - a.average || a.name.localeCompare(b.name));
+        if (!ranked.length) {
+            target.innerHTML = '<div class="chart-empty">No team stress data for this selection.</div>';
+            return;
+        }
+
+        const maxScore = 5;
+        const legend = moods.map(mood =>
+            `<span><i class="team-mood-dot" style="background:${moodColors[mood]}"></i>${mood}</span>`
+        ).join("");
+        target.innerHTML = `
+            <div class="team-stress-list" role="list" aria-label="Teams ranked by average stress">
+                ${ranked.map((team, index) => {
+                    const color = team.average <= 2 ? "green" : team.average <= 3 ? "yellow" : "red";
+                    const distribution = moods.map(mood => {
+                        const count = team.moods[mood] || 0;
+                        if (!count) return "";
+                        const percent = (count / team.total) * 100;
+                        return `<span class="team-mood-segment" style="width:${percent}%;background:${moodColors[mood]}" title="${mood}: ${count} response${count === 1 ? "" : "s"}"></span>`;
+                    }).join("");
+                    const lowSample = team.total < 3
+                        ? '<span class="team-small-sample" title="Use caution: fewer than 3 responses">Small sample</span>'
+                        : "";
+                    return `
+                        <div class="team-stress-row" role="listitem">
+                            <div>
+                                <div class="team-stress-name"><span class="team-stress-rank">#${index + 1}</span>${escapeHtml(team.name)}${lowSample}</div>
+                                <div class="team-stress-meta">${team.total} response${team.total === 1 ? "" : "s"}</div>
+                            </div>
+                            <div class="team-stress-main">
+                                <div class="team-stress-scoreline">
+                                    <span class="team-stress-score ${color}">${team.average.toFixed(1)} <small style="font-size:12px;color:#888;font-weight:500">/ 5</small></span>
+                                    <span class="team-stress-meta">Average stress</span>
+                                </div>
+                                <div class="team-stress-bar" role="img" aria-label="Average stress ${team.average.toFixed(1)} out of 5">
+                                    <div class="team-stress-bar-fill ${color}" style="width:${(team.average / maxScore) * 100}%"></div>
+                                </div>
+                                <div class="team-mood-stack" role="img" aria-label="Mood distribution: ${moods.map(mood => `${team.moods[mood] || 0} ${mood}`).join(", ")}">${distribution}</div>
+                            </div>
+                        </div>`;
+                }).join("")}
+            </div>
+            <div class="team-mood-legend" aria-label="Mood distribution legend">${legend}</div>
+            <p class="team-stress-meta" style="margin-top:14px">Teams with fewer than 3 responses are marked as a small sample; treat those averages as an early signal.</p>
         `;
     }
 
