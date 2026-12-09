@@ -479,10 +479,10 @@
             color: #fff;
             min-width: 0;
         }
-        .chart-bar-fill.low { background: #2ecc71; }
-        .chart-bar-fill.medium { background: #f39c12; }
-        .chart-bar-fill.high { background: #e74c3c; }
-        .chart-bar-fill.critical { background: #8e44ad; }
+        .chart-bar-fill.low { background: #c9c6c2; color: #393633; }
+        .chart-bar-fill.medium { background: #aaa6a1; }
+        .chart-bar-fill.high { background: #817d78; }
+        .chart-bar-fill.critical { background: #5f5b57; }
         .chart-score {
             width: 40px;
             font-size: 13px;
@@ -1642,7 +1642,7 @@
             const cls = scoreClass(pct);
             html += `
                 <div class="chart-bar-row" style="margin-bottom:10px;">
-                    <div class="chart-dept-label" style="width:220px;text-align:left;font-weight:${i === 0 ? '700' : '400'};color:${i === 0 ? '#D51900' : '#555'};">${i === 0 ? '🏆 ' : ''}${escapeHtml(b)}</div>
+                    <div class="chart-dept-label" style="width:220px;text-align:left;font-weight:${i === 0 ? '700' : '400'};color:${i === 0 ? '#2D2926' : '#555'};">${i === 0 ? '#1 ' : ''}${escapeHtml(b)}</div>
                     <div class="chart-bar-track">
                         <div class="chart-bar-fill ${cls}" style="width:${pct}%">
                             ${pct > 20 ? scores[b] + " pts" : ""}
