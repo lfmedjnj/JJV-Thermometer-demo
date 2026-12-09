@@ -902,7 +902,7 @@
 
     <div class="responses-card">
         <h2>Annual Stress Thermometer</h2>
-        <p style="font-size:13px; color:#888; margin-bottom:16px;">Which months are the hottest? Based on all responses across departments.</p>
+        <p style="font-size:13px; color:#888; margin-bottom:16px;">Which months are the hottest? Based on the selected team across all months, or all teams when no team is selected.</p>
         <div id="thermometer"></div>
     </div>
 
@@ -1585,7 +1585,7 @@
         const quarters = ["Q1","Q2","Q3","Q4"];
 
         // Calculate avg stress per month (use ALL data, ignore filter)
-        const allResponses = getResponses();
+        const allResponses = allData;
         const monthScores = {};
         allResponses.forEach(r => {
             const m = new Date(r.date).getMonth(); // 0-11
