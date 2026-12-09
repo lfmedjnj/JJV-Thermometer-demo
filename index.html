@@ -747,24 +747,19 @@
             <div class="field">
                 <label>What of the behaviours below would benefit you the most? (rank your top 3)</label>
                 <div class="behaviour-grid" id="behaviour-grid">
-                    <div class="behaviour-option" data-behaviour="Delegate with clarity" onclick="toggleBehaviour(this)">
+                    <div class="behaviour-option" data-behaviour="Have clearer goals and priorities" onclick="toggleBehaviour(this)">
                         <span class="behaviour-icon">🎯</span>
-                        <span class="behaviour-label">Delegate with clarity</span>
+                        <span class="behaviour-label">Have clearer goals and priorities</span>
                         <span class="behaviour-rank"></span>
                     </div>
-                    <div class="behaviour-option" data-behaviour='Reduce meetings / "Avoiding FOMO"' onclick="toggleBehaviour(this)">
+                    <div class="behaviour-option" data-behaviour='Participate in fewer meetings' onclick="toggleBehaviour(this)">
                         <span class="behaviour-icon">📅</span>
-                        <span class="behaviour-label">Reduce meetings / "Avoiding FOMO"</span>
+                        <span class="behaviour-label">Participate in fewer meetings</span>
                         <span class="behaviour-rank"></span>
                     </div>
-                    <div class="behaviour-option" data-behaviour='Avoid over commitment / "Saying No"' onclick="toggleBehaviour(this)">
+                    <div class="behaviour-option" data-behaviour='Saying no' onclick="toggleBehaviour(this)">
                         <span class="behaviour-icon">✋</span>
-                        <span class="behaviour-label">Avoid over commitment / "Saying No"</span>
-                        <span class="behaviour-rank"></span>
-                    </div>
-                    <div class="behaviour-option" data-behaviour="Communicate Clearly" onclick="toggleBehaviour(this)">
-                        <span class="behaviour-icon">💬</span>
-                        <span class="behaviour-label">Communicate Clearly</span>
+                        <span class="behaviour-label">Saying no</span>
                         <span class="behaviour-rank"></span>
                     </div>
                     <div class="behaviour-option" data-behaviour="Avoid pointless perfectionism" onclick="toggleBehaviour(this)">
@@ -772,9 +767,9 @@
                         <span class="behaviour-label">Avoid pointless perfectionism</span>
                         <span class="behaviour-rank"></span>
                     </div>
-                    <div class="behaviour-option" data-behaviour="Prioritize / Practice 80:20" onclick="toggleBehaviour(this)">
+                    <div class="behaviour-option" data-behaviour="Have clearer prioritization" onclick="toggleBehaviour(this)">
                         <span class="behaviour-icon">📊</span>
-                        <span class="behaviour-label">Prioritize / Practice 80:20</span>
+                        <span class="behaviour-label">Have clearer prioritization</span>
                         <span class="behaviour-rank"></span>
                     </div>
                     <div class="behaviour-option" data-behaviour="Technology Uplevelling" onclick="toggleBehaviour(this)">
@@ -900,12 +895,12 @@
     const DEMO_PREVIEW = true;
 
     const BEHAVIOURS = [
-        "Delegate with clarity",
-        'Reduce meetings / "Avoiding FOMO"',
-        'Avoid over commitment / "Saying No"',
-        "Communicate Clearly",
+        "Have clearer goals and priorities",
+        'Participate in fewer meetings',
+        'Saying no',
+        "Participate in fewer meetings",
         "Avoid pointless perfectionism",
-        "Prioritize / Practice 80:20",
+        "Have clearer prioritization",
         "Technology Uplevelling",
     ];
 
@@ -928,14 +923,14 @@
     };
 
     const DEMO_RESPONSES = [
-        { team: "BUF", mood: "Challenging", behaviours: ["Delegate with clarity", "Communicate Clearly"], activities: ["Quarter Close", "Ad-hoc commercial demands", "Planning Cycle", "Leadership presentations", "Others", "General Activities"], feedback: "A clearer priority list would help during close.", date: "2026-12-02", month: "2026-12" },
-        { team: "FP&A", mood: "Overwhelmed", behaviours: ["Prioritize / Practice 80:20", "Avoid pointless perfectionism"], activities: ["Quarter Close", "Planning Cycle", "Ad-hoc commercial demands", "Leadership presentations", "General Activities", "Others"], feedback: "Earlier decisions would reduce the late-cycle rush.", date: "2026-12-03", month: "2026-12" },
-        { team: "Accounts Payable & Compliance", mood: "Challenging", behaviours: ["Communicate Clearly", "Delegate with clarity"], activities: ["Ad-hoc commercial demands", "Quarter Close", "General Activities", "Planning Cycle", "Leadership presentations", "Others"], feedback: "A single intake point would make urgent requests easier to triage.", date: "2026-12-04", month: "2026-12" },
-        { team: "BUF", mood: "Managing", behaviours: ["Avoid pointless perfectionism", "Prioritize / Practice 80:20"], activities: ["Quarter Close", "Leadership presentations", "Ad-hoc commercial demands", "Planning Cycle", "Others", "General Activities"], feedback: "Reusable presentation materials could save time.", date: "2026-12-05", month: "2026-12" },
-        { team: "FP&A", mood: "Challenging", behaviours: ["Prioritize / Practice 80:20", "Delegate with clarity"], activities: ["Planning Cycle", "Quarter Close", "Ad-hoc commercial demands", "Others", "Leadership presentations", "General Activities"], feedback: "More protected review time would help.", date: "2026-12-06", month: "2026-12" },
-        { team: "Accounts Payable & Compliance", mood: "Balanced", behaviours: ["Communicate Clearly", "Technology Uplevelling"], activities: ["Others", "Ad-hoc commercial demands", "Leadership presentations", "Quarter Close", "General Activities", "Planning Cycle"], feedback: "The new handoff checklist has helped.", date: "2026-12-07", month: "2026-12" },
-        { team: "BUF", mood: "Challenging", behaviours: ["Communicate Clearly", "Delegate with clarity"], activities: ["Ad-hoc commercial demands", "Quarter Close", "Planning Cycle", "General Activities", "Leadership presentations", "Others"], feedback: "A rotating urgent-request owner may help.", date: "2026-12-08", month: "2026-12" },
-        { team: "FP&A", mood: "Overwhelmed", behaviours: ["Prioritize / Practice 80:20", "Avoid pointless perfectionism"], activities: ["Quarter Close", "Planning Cycle", "Leadership presentations", "Ad-hoc commercial demands", "Others", "General Activities"], feedback: "Protecting focus blocks would be valuable.", date: "2026-12-09", month: "2026-12" },
+        { team: "BUF", mood: "Challenging", behaviours: ["Have clearer goals and priorities", "Participate in fewer meetings"], activities: ["Quarter Close", "Ad-hoc commercial demands", "Planning Cycle", "Leadership presentations", "Others", "General Activities"], feedback: "A clearer priority list would help during close.", date: "2026-12-02", month: "2026-12" },
+        { team: "FP&A", mood: "Overwhelmed", behaviours: ["Have clearer prioritization", "Avoid pointless perfectionism"], activities: ["Quarter Close", "Planning Cycle", "Ad-hoc commercial demands", "Leadership presentations", "General Activities", "Others"], feedback: "Earlier decisions would reduce the late-cycle rush.", date: "2026-12-03", month: "2026-12" },
+        { team: "Accounts Payable & Compliance", mood: "Challenging", behaviours: ["Participate in fewer meetings", "Have clearer goals and priorities"], activities: ["Ad-hoc commercial demands", "Quarter Close", "General Activities", "Planning Cycle", "Leadership presentations", "Others"], feedback: "A single intake point would make urgent requests easier to triage.", date: "2026-12-04", month: "2026-12" },
+        { team: "BUF", mood: "Managing", behaviours: ["Avoid pointless perfectionism", "Have clearer prioritization"], activities: ["Quarter Close", "Leadership presentations", "Ad-hoc commercial demands", "Planning Cycle", "Others", "General Activities"], feedback: "Reusable presentation materials could save time.", date: "2026-12-05", month: "2026-12" },
+        { team: "FP&A", mood: "Challenging", behaviours: ["Have clearer prioritization", "Have clearer goals and priorities"], activities: ["Planning Cycle", "Quarter Close", "Ad-hoc commercial demands", "Others", "Leadership presentations", "General Activities"], feedback: "More protected review time would help.", date: "2026-12-06", month: "2026-12" },
+        { team: "Accounts Payable & Compliance", mood: "Balanced", behaviours: ["Participate in fewer meetings", "Technology Uplevelling"], activities: ["Others", "Ad-hoc commercial demands", "Leadership presentations", "Quarter Close", "General Activities", "Planning Cycle"], feedback: "The new handoff checklist has helped.", date: "2026-12-07", month: "2026-12" },
+        { team: "BUF", mood: "Challenging", behaviours: ["Participate in fewer meetings", "Have clearer goals and priorities"], activities: ["Ad-hoc commercial demands", "Quarter Close", "Planning Cycle", "General Activities", "Leadership presentations", "Others"], feedback: "A rotating urgent-request owner may help.", date: "2026-12-08", month: "2026-12" },
+        { team: "FP&A", mood: "Overwhelmed", behaviours: ["Have clearer prioritization", "Avoid pointless perfectionism"], activities: ["Quarter Close", "Planning Cycle", "Leadership presentations", "Ad-hoc commercial demands", "Others", "General Activities"], feedback: "Protecting focus blocks would be valuable.", date: "2026-12-09", month: "2026-12" },
     ];
 
     // ── STATE ──
