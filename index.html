@@ -343,6 +343,43 @@
             text-align: center;
             line-height: 1.6;
         }
+        .insight-summary-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        .insight-summary-card {
+            padding: 16px 18px;
+            border: 1px solid #ececef;
+            border-radius: 12px;
+            background: #fafafa;
+        }
+        .insight-summary-highlight { background: #fff5f2; border-color: #f4d4cd; }
+        .insight-summary-label {
+            display: block;
+            margin-bottom: 6px;
+            color: #888;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+        }
+        .insight-summary-card strong { display: block; margin-bottom: 4px; color: #2D2926; font-size: 17px; }
+        .insight-summary-highlight strong { color: #b82412; }
+        .insight-summary-card small { color: #777; font-size: 12px; }
+        .insight-action { margin: 0 0 14px; padding: 15px 18px; border-radius: 12px; background: #f7f7f9; }
+        .insight-action strong { display: block; margin-bottom: 5px; color: #777; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
+        .insight-action p { color: #333; font-size: 14px; font-weight: 600; line-height: 1.5; }
+        .insight-details { border-top: 1px solid #eee; padding-top: 12px; }
+        .insight-details summary { color: #555; cursor: pointer; font-size: 13px; font-weight: 700; }
+        .insight-details-intro { margin: 10px 0 14px; color: #888; font-size: 12px; }
+        .insight-row-detail { grid-column: 1 / -1; margin-top: -7px; color: #888; font-size: 11px; }
+        @media (max-width: 600px) {
+            .insight-summary-grid { grid-template-columns: 1fr; }
+            .insight-row-detail { grid-column: 1 / -1; }
+        }
+
         .insight-feature {
             padding: 22px;
             border-radius: 12px;
@@ -908,7 +945,7 @@
 
     <div class="responses-card">
         <h2>Actionable Insights</h2>
-        <p style="font-size:13px; color:#888; margin-bottom:16px;">See which activities drain the team most, how that relates to reported strain, and a focused action to test next month.</p>
+        <p style="font-size:13px; color:#888; margin-bottom:16px;">A quick read on what drained the team and one action to try next month.</p>
         <div id="actionable-insights"></div>
     </div>
 
@@ -1530,34 +1567,40 @@
             </div>`;
 
         const least = grouped[grouped.length - 1];
-        const html = `
-            <div class="insight-feature">
-                <div class="insight-eyebrow">How to read the ranking</div>
-                <p>Each activity gets 6 points at #1, down to 1 point at #6. The most points identify the biggest drain; the fewest points identify the least demanding activity.</p>
-                <div class="insight-action">
-                    <strong>Action to test next month</strong>
-                    <p>${escapeHtml(ACTIVITY_ACTIONS[lead.activity])}</p>
+        target.innerHTML = `
+            <div class="insight-summary-grid">
+                <div class="insight-summary-card insight-summary-highlight">
+                    <span class="insight-summary-label">Most draining</span>
+                    <strong>${escapeHtml(lead.activity)}</strong>
+                    <small>Ranked #1 by ${lead.firstChoices} of ${responses.length} respondents</small>
+                </div>
+                <div class="insight-summary-card">
+                    <span class="insight-summary-label">Least draining</span>
+                    <strong>${escapeHtml(least.activity)}</strong>
+                    <small>Ranked #6 by ${least.lastChoices} of ${responses.length} respondents</small>
                 </div>
             </div>
-            <div class="insight-list" aria-label="Activity breakdown">
-                ${grouped.map(item => {
-                    const percent = Math.round((item.points / totalPoints) * 100);
-                    return `
-                        <div class="insight-row">
-                            <span class="insight-activity">${escapeHtml(item.activity)}</span>
-                            <span class="insight-meter" aria-label="${percent}% of weighted ranking points"><span class="insight-meter-fill" style="display:block;width:${percent}%"></span></span>
-                            <span class="insight-meta">${item.points} pts · #1 × ${item.firstChoices} · #6 × ${item.lastChoices}</span>
-                        </div>`;
-                }).join("")}
+            <div class="insight-action">
+                <strong>One action to try next month</strong>
+                <p>${escapeHtml(ACTIVITY_ACTIONS[lead.activity])}</p>
             </div>
-            <div class="insight-least">
-                <strong>Least draining</strong>
-                <span>${escapeHtml(least.activity)}</span>
-                <small>${least.points} weighted points · ranked #6 by ${least.lastChoices} respondents</small>
-            </div>`;
-        target.innerHTML = html;
+            <details class="insight-details">
+                <summary>See full activity ranking</summary>
+                <p class="insight-details-intro">Higher weighted points mean more draining. #1 receives 6 points; #6 receives 1.</p>
+                <div class="insight-list" aria-label="Activity ranking">
+                    ${grouped.map(item => {
+                        const percent = Math.round((item.points / totalPoints) * 100);
+                        return `
+                            <div class="insight-row">
+                                <span class="insight-activity">${escapeHtml(item.activity)}</span>
+                                <span class="insight-meter" aria-label="${percent}% of weighted ranking points"><span class="insight-meter-fill" style="display:block;width:${percent}%"></span></span>
+                                <span class="insight-meta">${item.points} pts</span>
+                                <small class="insight-row-detail">Ranked #1 by ${item.firstChoices} · ranked #6 by ${item.lastChoices}</small>
+                            </div>`;
+                    }).join("")}
+                </div>
+            </details>`;
     }
-
     function renderBehaviourChart(data) {
         const chartDiv = document.getElementById("behaviour-chart");
         const withBehaviours = data.filter(r => r.behaviours && r.behaviours.length > 0);
