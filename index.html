@@ -227,6 +227,28 @@
             margin-bottom: 24px;
             overflow-x: auto;
         }
+        .responses-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .responses-heading h2 { margin: 0; }
+        .section-toggle {
+            border: 1px solid #dedede;
+            border-radius: 8px;
+            padding: 7px 12px;
+            background: #f7f7f7;
+            color: #555;
+            font: inherit;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .section-toggle:hover { background: #efefef; }
+        .section-toggle:focus-visible { outline: 3px solid rgba(80,80,80,0.2); outline-offset: 2px; }
+        #responses-table[hidden] { display: none; }
         .responses-card h2 { font-size: 18px; margin-bottom: 16px; }
         table { width: 100%; border-collapse: collapse; }
         th { text-align: left; font-size: 13px; color: #888; padding: 10px 12px; border-bottom: 2px solid #f0f0f0; }
@@ -952,7 +974,10 @@
     </div>
 
     <div class="responses-card">
-        <h2>All Responses</h2>
+        <div class="responses-heading">
+            <h2>All Responses</h2>
+            <button type="button" id="toggle-responses" class="section-toggle" aria-controls="responses-table" aria-expanded="true" onclick="toggleResponsesVisibility()">Hide responses</button>
+        </div>
         <div id="responses-table"></div>
     </div>
 </div>
@@ -1331,6 +1356,15 @@
             sel.appendChild(opt);
         });
         if ([...sel.options].some(option => option.value === selected)) sel.value = selected;
+    }
+
+    function toggleResponsesVisibility() {
+        const content = document.getElementById("responses-table");
+        const button = document.getElementById("toggle-responses");
+        const expanded = button.getAttribute("aria-expanded") === "true";
+        content.hidden = expanded;
+        button.setAttribute("aria-expanded", String(!expanded));
+        button.textContent = expanded ? "Show responses" : "Hide responses";
     }
 
     // ── DASHBOARD ──
