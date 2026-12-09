@@ -263,6 +263,14 @@
         .activity-option:hover { border-color: #D51900; background: #fff5f4; }
         .activity-option.selected { border-color: #D51900; background: #fde8e6; }
         .activity-option:focus-visible { outline: 3px solid rgba(213,25,0,0.25); outline-offset: 2px; }
+        .activity-icon {
+            display: inline-grid;
+            place-items: center;
+            width: 24px;
+            flex: 0 0 24px;
+            font-size: 20px;
+            line-height: 1;
+        }
         .activity-rank {
             display: grid;
             place-items: center;
@@ -785,22 +793,22 @@
                 <label>Rank these activities from most to least draining this month.</label>
                 <div class="activity-grid" id="activity-grid" role="group" aria-label="Choose the activity that took the most from you">
                     <button type="button" class="activity-option" data-activity="General Activities" aria-pressed="false" onclick="selectActivity(this)">
-                        <span class="activity-rank">—</span><span>General Activities</span>
+                        <span class="activity-icon" aria-hidden="true">🗂️</span><span class="activity-rank">—</span><span>General Activities</span>
                     </button>
                     <button type="button" class="activity-option" data-activity="Ad-hoc commercial demands" aria-pressed="false" onclick="selectActivity(this)">
-                        <span class="activity-rank">—</span><span>Ad-hoc commercial demands</span>
+                        <span class="activity-icon" aria-hidden="true">🔔</span><span class="activity-rank">—</span><span>Ad-hoc commercial demands</span>
                     </button>
                     <button type="button" class="activity-option" data-activity="Leadership presentations" aria-pressed="false" onclick="selectActivity(this)">
-                        <span class="activity-rank">—</span><span>Leadership presentations</span>
+                        <span class="activity-icon" aria-hidden="true">🎤</span><span class="activity-rank">—</span><span>Leadership presentations</span>
                     </button>
                     <button type="button" class="activity-option" data-activity="Planning Cycle" aria-pressed="false" onclick="selectActivity(this)">
-                        <span class="activity-rank">—</span><span>Planning Cycle</span>
+                        <span class="activity-icon" aria-hidden="true">🗓️</span><span class="activity-rank">—</span><span>Planning Cycle</span>
                     </button>
                     <button type="button" class="activity-option" data-activity="Quarter Close" aria-pressed="false" onclick="selectActivity(this)">
-                        <span class="activity-rank">—</span><span>Quarter Close</span>
+                        <span class="activity-icon" aria-hidden="true">📊</span><span class="activity-rank">—</span><span>Quarter Close</span>
                     </button>
                     <button type="button" class="activity-option" data-activity="Others" aria-pressed="false" onclick="selectActivity(this)">
-                        <span class="activity-rank">—</span><span>Others</span>
+                        <span class="activity-icon" aria-hidden="true">✨</span><span class="activity-rank">—</span><span>Others</span>
                     </button>
                 </div>
                 <p style="font-size:12px; color:#999; margin-top:8px;">Select all six in order from most to least draining. To change the order, click an activity to remove it, then select it again.</p>
